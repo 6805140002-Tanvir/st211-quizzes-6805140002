@@ -1,161 +1,177 @@
 # Lab 06 – Mocking and Test Doubles
 
-## 1. Introduction
+## Overview
 
-This lab explores the use of mocking techniques in Python testing with pytest. It focuses on replacing actual dependencies with mock objects so that tests can run independently without relying on external services or unpredictable results.
+This exercise focuses on using mocking and test doubles in Python with pytest. It shows how external dependencies can be replaced with mock objects to make unit testing more controlled, consistent, and efficient.
 
-## 2. Learning Goals
+## Learning Goals
 
-- Understand the role of mocks in unit testing.
-- Create mock objects and set their return values.
-- Replace real dependencies through dependency injection.
-- Use `patch()` and `patch.object()` to modify functions and methods during tests.
-- Check function calls, arguments, and call counts.
-- Simulate errors and retry operations.
-- Control time and random values in test cases.
-- Learn how `return_value` differs from `side_effect`.
+After completing this lab, I learned how to:
 
-## 3. Project Structure
+- Explain the role of mocking in unit testing.
+- Build mock objects and assign custom return values.
+- Replace actual dependencies through dependency injection.
+- Apply `patch()` and `patch.object()` to functions and methods.
+- Check whether methods were called and verify their arguments.
+- Test error handling and retry behavior.
+- Control time and random outputs during testing.
+- Identify how `return_value` differs from `side_effect`.
+
+## Project Structure
 
 ```text
 Lab-06/
 │
 ├── README.md
-├── weather.py
-├── test_problem.py
-├── test_solution_preview.py
-├── test_mock_basics.py
-├── payment.py
-├── test_payment.py
-├── test_return_values.py
-├── notifications.py
-├── test_notifications.py
+├── app.py
+├── app2.py
 ├── date_utils.py
+├── notifications.py
+├── payment.py
+├── payment_2.py
+├── retry.py
+├── return_value_example.py
+├── weather.py
+│
 ├── test_date_utils.py
-├── test_weather_patch.py
+├── test_mock_basics.py
+├── test_mock_exceptions.py
+├── test_mock_time.py
+├── test_notifications.py
 ├── test_patch_method.py
+├── test_patch_method_2.py
+├── test_payment.py
+├── test_problem.py
+├── test_retry.py
+├── test_return_value_example.py
+├── test_return_values.py
+├── test_side_effect_func.py
+├── test_solution_preview.py
 ├── test_verify_calls.py
 ├── test_verify_payment.py
-├── test_mock_exceptions.py
-├── retry.py
-├── test_retry.py
-├── test_mock_time.py
-└── test_side_effect_func.py
+└── test_weather_patch.py
 ```
 
-## 4. File Descriptions
+## File Descriptions
 
-| File | Description |
+| File | Purpose |
 |---|---|
-| `weather.py` | Provides weather descriptions and random temperature values. |
-| `test_problem.py` | Shows the limitations of testing with random values. |
-| `test_solution_preview.py` | Tests controlled weather results using patches. |
-| `test_mock_basics.py` | Introduces Mock objects and their return values. |
-| `payment.py` | Handles payment gateway and order operations. |
-| `test_payment.py` | Tests payment processing with a mock gateway. |
-| `test_return_values.py` | Demonstrates multiple results using side effects. |
-| `notifications.py` | Contains email and notification functions. |
-| `test_notifications.py` | Checks notifications without sending actual emails. |
-| `date_utils.py` | Provides functions related to the current year and report names. |
-| `test_date_utils.py` | Demonstrates patching through decorators. |
-| `test_weather_patch.py` | Tests weather conditions using decorator patching. |
-| `test_patch_method.py` | Uses `patch.object()` on a class method. |
-| `test_verify_calls.py` | Checks mock calls, arguments, and call counts. |
-| `test_verify_payment.py` | Verifies payment interactions and invalid payment handling. |
-| `test_mock_exceptions.py` | Simulates payment gateway errors. |
-| `retry.py` | Contains payment retry functionality. |
-| `test_retry.py` | Tests retry behavior with side effects. |
-| `test_mock_time.py` | Demonstrates mocking the system clock. |
-| `test_side_effect_func.py` | Uses functions as dynamic side effects. |
+| `weather.py` | Provides weather information using random temperatures and descriptions. |
+| `test_problem.py` | Shows the limitations of testing with random results. |
+| `test_solution_preview.py` | Uses patching to test predictable weather conditions. |
+| `test_mock_basics.py` | Introduces Mock objects and their properties. |
+| `payment.py` | Handles payment gateway and order processing operations. |
+| `test_payment.py` | Checks payment processing with a mocked gateway. |
+| `test_return_values.py` | Explores multiple return results using `side_effect`. |
+| `return_value_example.py` | Demonstrates a user service connected to a database dependency. |
+| `test_return_value_example.py` | Tests username retrieval with a fake database. |
+| `notifications.py` | Contains email and notification-related functions. |
+| `test_notifications.py` | Checks notification behavior without sending actual emails. |
+| `date_utils.py` | Includes functions for obtaining the year and generating report names. |
+| `test_date_utils.py` | Demonstrates the use of decorator-based patching. |
+| `test_weather_patch.py` | Tests weather functions by replacing dependencies through decorators. |
+| `app.py` | Demonstrates importing and using the requests module. |
+| `app2.py` | Shows how to import a function directly before patching it. |
+| `payment_2.py` | Provides another implementation of the payment gateway. |
+| `test_patch_method.py` | Demonstrates replacing class methods with `patch.object()`. |
+| `test_patch_method_2.py` | Tests the alternative payment implementation using `patch.object()`. |
+| `test_verify_calls.py` | Checks mock interactions, arguments, and call totals. |
+| `test_verify_payment.py` | Tests payment calls and invalid payment situations. |
+| `test_mock_exceptions.py` | Simulates errors from a payment gateway. |
+| `retry.py` | Implements retry handling for failed operations. |
+| `test_retry.py` | Checks retry success and failure after repeated attempts. |
+| `test_mock_time.py` | Replaces the system clock during testing. |
+| `test_side_effect_func.py` | Demonstrates using functions as dynamic side effects. |
 
-## 5. Lab Activities
+## Step 1 – Understanding the Need for Mocking
 
-### Step 1 – Understanding the Need for Mocking
+This section explored how real external dependencies can affect testing performance and reliability.
 
-Explored why depending on real external services can make unit tests difficult and unpredictable.
+**Main topics:**
+- Problems caused by unpredictable random values.
+- Testing weather descriptions with different temperatures.
+- Controlling dependencies through `patch()`.
+- Comparing unreliable tests with predictable test cases.
 
-**Activities:**
-- Examining problems caused by random values.
-- Testing weather descriptions with changing temperatures.
-- Replacing dependencies with `patch()`.
-- Comparing unreliable tests with controlled tests.
+## Step 2 – Creating Mock Objects
 
-### Step 2 – Creating Mock Objects
+This section focused on creating mock objects and setting their expected behavior.
 
-Practiced creating fake objects and controlling how they behave during testing.
-
-**Activities:**
+**Main topics:**
 - Creating Mock objects.
-- Setting fixed results using `return_value`.
-- Adding and accessing mock attributes.
-- Applying dependency injection.
+- Setting values with `return_value`.
+- Accessing and modifying mock attributes.
+- Using dependency injection.
 - Comparing `return_value` and `side_effect`.
-- Returning multiple values through a list.
+- Returning multiple values through lists.
+- Testing predefined outputs.
 
-### Step 3 – Replacing Dependencies
+## Step 3 – Replacing Dependencies
 
-Learned how to temporarily substitute actual functions and methods while running tests.
+This section demonstrated how to temporarily substitute real functions and methods during test execution.
 
-**Activities:**
+**Main topics:**
 - Patching functions with `patch()`.
-- Applying patch decorators.
-- Using `patch.object()` on class methods.
+- Applying `patch()` as a decorator.
+- Replacing class methods with `patch.object()`.
+- Understanding different import approaches when patching.
 - Preventing real email operations during testing.
-- Patching dependencies in the correct location.
+- Patching dependencies at their usage location.
+- Testing different payment implementations.
 
-### Step 4 – Checking Mock Interactions
+## Step 4 – Checking Mock Interactions
 
-Focused on confirming whether the tested code communicates with its dependencies correctly.
+This section covered ways to confirm that the tested code communicates correctly with its dependencies.
 
-**Activities:**
+**Main topics:**
 - Using `assert_called()`.
-- Checking single calls with `assert_called_once()`.
-- Verifying arguments through `assert_called_with()`.
-- Checking exact calls using `assert_called_once_with()`.
-- Inspecting the number of calls.
-- Using `assert_not_called()` to confirm that unwanted operations do not occur.
+- Using `assert_called_once()`.
+- Checking parameters with `assert_called_with()`.
+- Verifying exact calls using `assert_called_once_with()`.
+- Counting method calls.
+- Using `assert_not_called()` to ensure unwanted operations do not occur.
 
-### Step 5 – Handling Exceptions and Side Effects
+## Step 5 – Handling Exceptions and Side Effects
 
-Practiced controlling errors and different outcomes without depending on real external failures.
+This section explored how to simulate failures and control changing results during testing.
 
-**Activities:**
-- Raising exceptions through `side_effect`.
-- Simulating payment gateway problems.
-- Testing retry attempts.
-- Controlling system time during tests.
-- Using functions to generate dynamic side effects.
+**Main topics:**
+- Generating exceptions through `side_effect`.
+- Testing payment gateway errors.
+- Simulating retry operations.
+- Mocking system time.
+- Using functions to produce dynamic side effects.
 
-## 6. Main Techniques
+## Key Techniques
 
-| Technique | Purpose |
+| Technique | Usage |
 |---|---|
 | `Mock()` | Creates a substitute object for testing. |
-| `return_value` | Defines the result returned by a mock. |
-| `side_effect` | Produces exceptions, sequences, or calculated results. |
-| `patch()` | Temporarily replaces a dependency. |
-| `patch.object()` | Replaces a particular object method or attribute. |
-| `assert_called_once_with()` | Checks that a method was called once with specific arguments. |
-| `assert_not_called()` | Confirms that a method was never called. |
-| `Mock(spec=X)` | Limits a mock to the interface of a specified object. |
+| `return_value` | Defines a fixed result returned by a mock. |
+| `side_effect` | Produces exceptions, multiple results, or dynamic outputs. |
+| `patch()` | Temporarily substitutes a dependency. |
+| `patch.object()` | Replaces a particular object attribute or method. |
+| `assert_called_once_with()` | Checks that a method was called once with expected arguments. |
+| `assert_not_called()` | Confirms that a method was not executed. |
+| `Mock(spec=X)` | Limits a mock to the attributes supported by a specified object. |
 
-## 7. Requirements
+## Requirements
 
-The lab requires:
+The following are needed to complete this lab:
 
 - Python 3
 - pytest
 - `unittest.mock` (already included in Python's standard library)
 
-Install pytest:
+To install pytest, run:
 
 ```bash
 pip install pytest
 ```
 
-## 8. Running the Tests
+## Running the Tests
 
-Run all test files:
+**Execute all test cases:**
 
 ```bash
 pytest -v
@@ -170,13 +186,13 @@ pytest test_problem.py test_solution_preview.py -v
 **Step 2:**
 
 ```bash
-pytest test_mock_basics.py test_payment.py test_return_values.py -v
+pytest test_mock_basics.py test_payment.py test_return_values.py test_return_value_example.py -v
 ```
 
 **Step 3:**
 
 ```bash
-pytest test_notifications.py test_date_utils.py test_weather_patch.py test_patch_method.py -v
+pytest test_notifications.py test_date_utils.py test_weather_patch.py test_patch_method.py test_patch_method_2.py -v
 ```
 
 **Step 4:**
@@ -191,20 +207,18 @@ pytest test_verify_calls.py test_verify_payment.py -v
 pytest test_mock_exceptions.py test_retry.py test_mock_time.py test_side_effect_func.py -v
 ```
 
-## 9. Test Results
+## Test Results
 
-The complete test suite produced the following results:
+All test cases were executed successfully.
 
 | Result | Count |
 |---|---:|
-| Passed | 23 |
+| Passed | 25 |
 | Failed | 0 |
 | Skipped | 0 |
 | XFailed | 0 |
-| **Total** | **23** |
+| **Total** | **25** |
 
-**Final outcome: 23 passed, with no failures or skipped tests.**
+## Conclusion
 
-## 10. Conclusion
-
-Lab 06 was completed successfully. The exercises provided practical experience with mock objects, dependency replacement, call verification, exception handling, and side effects. These techniques make unit testing more controlled and help prevent tests from depending on real external services, making the testing process more reliable and efficient.
+Lab 06 was completed successfully, covering mocking and test doubles with Python and pytest. The exercises provided practical experience in creating mock objects, replacing external dependencies, checking function calls, and handling exceptions and retry operations. These techniques make unit tests more predictable, efficient, and reliable.
