@@ -1,137 +1,97 @@
-# Lab 01 – Testing Fundamentals and Your First Automated Test
+# Lab 1 – Testing Fundamentals
 
 ## Overview
-This lab introduces the basics of automated testing with Python and pytest. It provides hands-on practice with preparing the testing environment, creating test functions, checking program results, and identifying errors through automated tests.
 
-## Objectives
-- Set up Python and pytest for automated testing.
-- Create and execute basic test cases.
-- Check program behavior using assert statements.
-- Understand different pytest testing results.
-- Follow the Arrange, Act, and Assert (AAA) approach.
-- Test functions and check whether expected errors are raised.
+This lab introduces the fundamentals of automated software testing using Python and pytest. It covers writing test functions, using assertions, testing calculator functions, understanding test results, and handling exceptions.
 
-## Tools and Technologies
-- Python 3
-- pytest
-- Visual Studio Code
-- Python Virtual Environment (venv)
+## Learning Objectives
 
-## Project Structure
+- Set up a Python environment and install pytest.
+- Write and execute automated test functions.
+- Understand assertions and test results.
+- Apply the Arrange, Act, Assert (AAA) testing pattern.
+- Identify and fix failing tests.
+- Test exceptions using `pytest.raises()`.
+- Practise pytest commands for debugging and test execution.
+
+## 3. Repository Layout
 
 ```text
-Lab_01/
-│
+Lab-01/
+├── README.md
 ├── calculator.py
-├── test_first.py
-├── test_output.py
 ├── test_calculator.py
-├── test_failing.py
 ├── test_exceptions.py
-│
-└── README.md
+├── test_failing.py
+├── test_first.py
+└── test_output.py
 ```
 
-## Environment Setup
+## 4. File Guide
 
-1. Create a virtual environment:
+| File | Function |
+|---|---|
+| `calculator.py` | Contains basic calculator functions. |
+| `test_calculator.py` | Tests calculator functions using the AAA pattern. |
+| `test_exceptions.py` | Tests exception handling. |
+| `test_failing.py` | Demonstrates failing tests and corrections. |
+| `test_first.py` | Tests arithmetic, strings, and lists. |
+| `test_output.py` | Demonstrates print output during testing. |
 
-```bash
-python3 -m venv venv
-```
+## 5. Topics Practiced
 
-2. Activate the environment:
+- **Basic Testing:** Creating and executing test functions with pytest.
+- **Assertions:** Using Python assert statements to check expected values.
+- **AAA Pattern:** Dividing tests into Arrange, Act, and Assert stages.
+- **Test Failures:** Recognizing and fixing unsuccessful test cases.
+- **Exception Testing:** Checking expected errors with `pytest.raises()`.
+- **Test Output:** Displaying printed messages during execution.
 
-```bash
-source venv/bin/activate
-```
+## 6. Requirements and Installation
 
-3. Install pytest:
+The following tools are required:
+
+- Python 3
+- pytest
+
+Install pytest using:
 
 ```bash
 pip install pytest
 ```
 
-4. Check whether pytest is installed:
+## 7. Test Execution
 
-```bash
-pytest --version
-```
+Commands used during the practical:
 
-## Lab Activities
-
-### Step 1 – Preparing the Testing Environment
-- Installed Python and the required packages.
-- Created a separate folder for the lab.
-- Set up a virtual environment to manage dependencies.
-- Installed pytest and checked its version.
-
-### Step 2 – Creating the First Test
-- Wrote simple tests for mathematical calculations, strings, and lists.
-- Practiced using assert statements to check expected values.
-- Learned how pytest identifies test files and functions.
-
-### Step 3 – Understanding Test Output
-- Executed tests with different pytest commands.
-- Explored the meaning of passed, failed, skipped, error, and expected failure results.
-- Used options to display additional details and print messages.
-- Practiced executing individual test functions.
-
-### Step 4 – Testing a Calculator Program
-- Developed a calculator module with basic arithmetic operations.
-- Created test cases for addition, subtraction, multiplication, and division.
-- Organized test cases using the AAA approach.
-
-### Step 5 – Identifying and Fixing Test Failures
-- Created an incorrect test to observe how pytest reports failures.
-- Checked the failure message and corrected the expected result.
-- Tested error handling with `pytest.raises()`.
-- Verified that division by zero produces the expected exception.
-
-## Running the Tests
-
-Execute the complete test suite:
-
+**Run the complete test suite**
 ```bash
 pytest -v
 ```
 
-Run an individual test file:
-
+**Execute calculator tests**
 ```bash
 pytest test_calculator.py -v
 ```
 
-Execute one specific test:
+**Display printed output**
+```bash
+pytest test_output.py -s
+```
 
+**Run an individual test case**
 ```bash
 pytest test_first.py::test_addition -v
 ```
 
-Display print statements:
+## 8. Test Results
 
-```bash
-pytest -s
+All 12 automated tests passed successfully.
+
+```text
+12 passed
 ```
-
-Display a shorter error report:
-
-```bash
-pytest -v --tb=short
-```
-
-## Test Results
-
-Pytest displays the results of each test in the terminal.
-
-- **PASSED:** The test produced the expected result.
-- **FAILED:** The actual result did not match the expected value.
-- **ERROR:** The test encountered an execution problem.
-- **SKIPPED:** The test was not executed.
-- **XFAIL:** The test failed as expected.
-
-The final summary displays the actual number of passed, failed, and skipped tests.
 
 ## Conclusion
 
-Throughout this lab, I gained practical experience with automated testing and learned how pytest helps identify problems in Python programs. I also practiced writing assertions, testing calculator functions, analyzing failures, and checking exceptions. These exercises helped build a basic understanding of how automated testing works.
+Through this lab, I gained practical experience with automated software testing using pytest. I learned how to write test cases, verify expected results, identify failures, test exceptions, and execute a complete test suite.
