@@ -96,6 +96,3 @@ The repository covers several important areas of automated software testing:
 - Code coverage and branch coverage.
 - Creating and executing automated test cases.
 
-## Conclusion
-
-This repository serves as a collection of practical exercises completed during the Automated Software Testing course. Through these labs and quizzes, I gained experience writing Python tests, working with pytest, managing dependencies, and evaluating software quality through different testing techniques.
