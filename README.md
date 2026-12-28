@@ -16,7 +16,7 @@ The folders are arranged by lab and quiz numbers, making it easier to access and
 The project is divided into the following sections:
 
 ```text
-st211-quizzes-6805140003/
+st211-quizzes-6805140002/
 │
 ├── Lab-01/       # Introduction to Testing
 ├── Lab-02/       # Test Structure and Assertions
